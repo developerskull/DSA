@@ -8,10 +8,10 @@ class Solution {
 
         boolean[][] dp = new boolean[m + 1][n + 1];
 
-        // Empty string matches empty pattern
+        
         dp[0][0] = true;
 
-        // Handle patterns like a*, a*b*, etc.
+        
         for (int j = 2; j <= n; j++) {
 
             if (p.charAt(j - 1) == '*') {
@@ -19,7 +19,7 @@ class Solution {
             }
         }
 
-        // Fill the DP table
+       
         for (int i = 1; i <= m; i++) {
 
             for (int j = 1; j <= n; j++) {
@@ -34,10 +34,10 @@ class Solution {
                 } 
                 else if (pc == '*') {
 
-                    // Zero occurrence
+                  
                     dp[i][j] = dp[i][j - 2];
 
-                    // One or more occurrences
+                  
                     char prev = p.charAt(j - 2);
 
                     if (prev == '.' || prev == sc) {
